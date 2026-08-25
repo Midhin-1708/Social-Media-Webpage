@@ -26,17 +26,11 @@ export const AuthProvider = ({ children }) => {
     setIsLoading(false)
   }, [])
 
+  // Anyone can login with any input
   const login = (email, password) => {
-    if (!email || !password) {
-      return {
-        success: false,
-        message: 'Please enter your email and password.',
-      }
-    }
-
     const loggedUser = {
       ...defaultUser,
-      email,
+      email: email || defaultUser.email,
     }
 
     setUser(loggedUser)
@@ -47,19 +41,13 @@ export const AuthProvider = ({ children }) => {
     }
   }
 
+  // Anyone can signup with any input
   const signup = (name, username, email, password) => {
-    if (!name || !username || !email || !password) {
-      return {
-        success: false,
-        message: 'Please complete all fields.',
-      }
-    }
-
     const newUser = {
       ...defaultUser,
-      name,
-      username,
-      email,
+      name: name || defaultUser.name,
+      username: username || defaultUser.username,
+      email: email || defaultUser.email,
     }
 
     setUser(newUser)
